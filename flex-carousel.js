@@ -6,6 +6,7 @@ export const DEFAULT_ITEMS = [
   // 1
   {
     src: 'https://vumbnail.com/1257585879.jpg',
+    video: '', // Paste direct .mp4 URL here to autoplay
     vimeo: 'https://vimeo.com/1257585879',
     alt: 'AI Reel 01',
     title: 'AI Reel 01',
@@ -16,6 +17,7 @@ export const DEFAULT_ITEMS = [
   // 2
   {
     src: 'https://vumbnail.com/1257583197.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257583197',
     alt: 'Celebrity Reel 01',
     title: 'Celebrity Reel 01',
@@ -26,6 +28,7 @@ export const DEFAULT_ITEMS = [
   // 3
   {
     src: 'https://vumbnail.com/1257582568.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257582568',
     alt: 'Content Reel 02',
     title: 'Content Reel 02',
@@ -36,6 +39,7 @@ export const DEFAULT_ITEMS = [
   // 4
   {
     src: 'https://vumbnail.com/1257580676.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257580676',
     alt: 'Podcast Clip 01',
     title: 'Podcast Clip 01',
@@ -46,6 +50,7 @@ export const DEFAULT_ITEMS = [
   // 5
   {
     src: 'https://vumbnail.com/1257582565.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257582565',
     alt: 'Content Reel 01',
     title: 'Content Reel 01',
@@ -56,6 +61,7 @@ export const DEFAULT_ITEMS = [
   // 6
   {
     src: 'https://vumbnail.com/1257582292.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257582292',
     alt: 'Commercial Reel 01',
     title: 'Commercial Reel 01',
@@ -66,6 +72,7 @@ export const DEFAULT_ITEMS = [
   // 7
   {
     src: 'https://vumbnail.com/1257581193.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257581193',
     alt: 'VFX Reel 03',
     title: 'VFX Reel 03',
@@ -76,6 +83,7 @@ export const DEFAULT_ITEMS = [
   // 8
   {
     src: 'https://vumbnail.com/1257583195.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257583195',
     alt: 'Celebrity Reel 02',
     title: 'Celebrity Reel 02',
@@ -86,6 +94,7 @@ export const DEFAULT_ITEMS = [
   // 9
   {
     src: 'https://vumbnail.com/1257582149.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257582149',
     alt: 'Commercial Reel 07',
     title: 'Commercial Reel 07',
@@ -96,6 +105,7 @@ export const DEFAULT_ITEMS = [
   // 10
   {
     src: 'https://vumbnail.com/1257586650.jpg',
+    video: '',
     vimeo: 'https://vimeo.com/1257586650',
     alt: 'Podcast Clip 02',
     title: 'Podcast Clip 02',
@@ -498,6 +508,7 @@ export function initFlexCarousel(container, options = {}) {
   });
 
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const isMobile = window.matchMedia?.('(max-width: 768px)').matches ?? false;
   const anisotropy = renderer.getExtension('EXT_texture_filter_anisotropic') ? 8 : 0;
 
   let slots = [];
@@ -545,148 +556,169 @@ export function initFlexCarousel(container, options = {}) {
   const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
   let instances = [];
 
-
-const loadSlot = (item, index) => {
-  const texture = new Texture(gl, {
-    generateMipmaps: false,
-    minFilter: gl.LINEAR,
-    magFilter: gl.LINEAR,
-    anisotropy
-  });
-
-  const slot = {
-    item,
-    index,
-    texture,
-    aspect: 0.8,
-    loaded: false,
-    failed: false,
-    ready: 0,
-    color: [0.5, 0.5, 0.5],
-    image: [1, 1],
-    dispose: () => {}
-  };
-
-  let media;
-  let videoFrameId = null;
-  let animationId = null;
-  let disposed = false;
-
-  const isVideo = Boolean(item.video);
-
-  const updateTexture = () => {
-    if (disposed || !alive || !slots.includes(slot)) return;
-
-    texture.image = media;
-    texture.update();
-
-    slot.image = [
-      media.videoWidth || media.naturalWidth || 1,
-      media.videoHeight || media.naturalHeight || 1
-    ];
-
-    slot.aspect = slot.image[0] / slot.image[1];
-    slot.loaded = true;
-    dirty = true;
-    start();
-  };
-
-  if (isVideo) {
-    media = document.createElement('video');
-
-media.muted = true;
-media.defaultMuted = true;
-media.loop = true;
-media.autoplay = true;
-media.playsInline = true;
-media.preload = 'auto';
-
-media.setAttribute('muted', '');
-media.setAttribute('autoplay', '');
-media.setAttribute('playsinline', '');
-media.src = item.video;
-
-    media.addEventListener('loadeddata', updateTexture, { once: true });
-
-    media.addEventListener('error', () => {
-      slot.failed = true;
-      dirty = true;
-      start();
+  const loadSlot = (item, index) => {
+    const texture = new Texture(gl, {
+      generateMipmaps: false,
+      minFilter: gl.LINEAR,
+      magFilter: gl.LINEAR,
+      anisotropy
     });
 
-    const updateVideoFrame = () => {
-      if (disposed || !alive) return;
+    const slot = {
+      item,
+      index,
+      texture,
+      aspect: 0.8,
+      loaded: false,
+      failed: false,
+      ready: 0,
+      color: [0.5, 0.5, 0.5],
+      image: [1, 1],
+      dispose: () => {}
+    };
 
-      if (media.readyState >= 2 && !media.paused) {
-        texture.image = media;
+    let media;
+    let videoFrameId = null;
+    let animationId = null;
+    let disposed = false;
+
+    const isVideo = Boolean(item.video && item.video.trim());
+
+    const updateTexture = () => {
+      if (disposed || !alive || !slots.includes(slot)) return;
+
+      texture.image = media;
+      texture.update();
+
+      slot.image = [
+        media.videoWidth || media.naturalWidth || 1,
+        media.videoHeight || media.naturalHeight || 1
+      ];
+
+      slot.aspect = slot.image[0] / slot.image[1];
+      slot.loaded = true;
+      dirty = true;
+      start();
+    };
+
+    const loadFallbackImage = () => {
+      if (disposed || !alive) return;
+      const fallback = new Image();
+      fallback.crossOrigin = 'anonymous';
+      fallback.decoding = 'async';
+      fallback.onload = () => {
+        if (disposed || !alive || !slots.includes(slot)) return;
+        texture.image = fallback;
         texture.update();
+        slot.image = [fallback.naturalWidth || 1, fallback.naturalHeight || 1];
+        slot.aspect = slot.image[0] / slot.image[1];
+        slot.loaded = true;
         dirty = true;
         start();
-      }
+      };
+      fallback.onerror = () => {
+        slot.failed = true;
+        dirty = true;
+        start();
+      };
+      fallback.src = item.src;
+    };
+
+    if (isVideo) {
+      media = document.createElement('video');
+      media.crossOrigin = 'anonymous';
+      media.muted = true;
+      media.defaultMuted = true;
+      media.loop = true;
+      media.autoplay = true;
+      media.playsInline = true;
+      media.preload = 'auto';
+      media.poster = item.src || '';
+
+      media.setAttribute('crossorigin', 'anonymous');
+      media.setAttribute('muted', '');
+      media.setAttribute('autoplay', '');
+      media.setAttribute('playsinline', '');
+      media.setAttribute('webkit-playsinline', '');
+      media.src = item.video;
+
+      media.addEventListener('loadeddata', updateTexture, { once: true });
+      media.addEventListener('error', loadFallbackImage, { once: true });
+
+      const updateVideoFrame = () => {
+        if (disposed || !alive) return;
+
+        if (media.readyState >= 2 && !media.paused) {
+          texture.image = media;
+          texture.update();
+          dirty = true;
+          start();
+        }
+
+        if (media.requestVideoFrameCallback) {
+          videoFrameId = media.requestVideoFrameCallback(updateVideoFrame);
+        } else {
+          animationId = requestAnimationFrame(updateVideoFrame);
+        }
+      };
+
+      media.addEventListener(
+        'canplay',
+        () => {
+          media.play().catch((error) => {
+            console.warn('Video autoplay blocked:', error);
+          });
+        },
+        { once: true }
+      );
+
+      media.load();
 
       if (media.requestVideoFrameCallback) {
         videoFrameId = media.requestVideoFrameCallback(updateVideoFrame);
       } else {
         animationId = requestAnimationFrame(updateVideoFrame);
       }
+    } else {
+      media = new Image();
+      media.crossOrigin = 'anonymous';
+      media.decoding = 'async';
+
+      media.onload = updateTexture;
+      media.onerror = () => {
+        slot.failed = true;
+        dirty = true;
+        start();
+      };
+
+      media.src = item.src;
+    }
+
+    slot.dispose = () => {
+      disposed = true;
+
+      if (videoFrameId !== null && media.cancelVideoFrameCallback) {
+        media.cancelVideoFrameCallback(videoFrameId);
+      }
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
+
+      if (isVideo) {
+        media.pause();
+        media.removeAttribute('src');
+        media.load();
+      } else {
+        media.onload = null;
+        media.onerror = null;
+      }
+
+      gl.deleteTexture(texture.texture);
     };
 
-   media.addEventListener('canplay', () => {
-  media.play().catch(error => {
-    console.warn('Video autoplay blocked:', error);
-  });
-}, { once: true });
-
- media.load();
-
-    if (media.requestVideoFrameCallback) {
-      videoFrameId = media.requestVideoFrameCallback(updateVideoFrame);
-    } else {
-      animationId = requestAnimationFrame(updateVideoFrame);
-    }
-
-  } else {
-    media = new Image();
-    media.crossOrigin = 'anonymous';
-    media.decoding = 'async';
-
-    media.onload = updateTexture;
-
-    media.onerror = () => {
-      slot.failed = true;
-      dirty = true;
-      start();
-    };
-
-    media.src = item.src;
-  }
-
-  slot.dispose = () => {
-    disposed = true;
-
-    if (videoFrameId !== null && media.cancelVideoFrameCallback) {
-      media.cancelVideoFrameCallback(videoFrameId);
-    }
-
-    if (animationId !== null) {
-      cancelAnimationFrame(animationId);
-    }
-
-    if (isVideo) {
-      media.pause();
-      media.removeAttribute('src');
-      media.load();
-    } else {
-      media.onload = null;
-      media.onerror = null;
-    }
-
-    gl.deleteTexture(texture.texture);
+    return slot;
   };
-
-  return slot;
-};
-
 
   const setItems = (next) => {
     slots.forEach(slot => slot.dispose());
@@ -981,10 +1013,10 @@ media.src = item.video;
 
     const travel = Math.abs(pos - lastPos) / dt;
     lastPos = pos;
-    const energyTarget = reducedMotion ? 0 : Math.min(travel / 2600, 1);
+    const energyTarget = reducedMotion || isMobile ? 0 : Math.min(travel / 2600, 1);
     energy += (energyTarget - energy) * (1 - Math.exp(-dt / (energyTarget > energy ? 0.07 : 0.35)));
     if (energy > 0.001) animating = true;
-    const liquidAmount = reducedMotion ? 0 : s.liquid;
+    const liquidAmount = reducedMotion || isMobile ? 0 : s.liquid;
     const push = Math.max(-1, Math.min(1, vel / 2200));
     const deformStiffness = 120;
     const deformDamping = 2 * Math.sqrt(deformStiffness) * 0.32;
@@ -1015,7 +1047,7 @@ media.src = item.video;
 
     const homeX = width / 2;
     const homeY = height / 2;
-    const follow = s.followCursor && pointer.over && !pointer.dragging && !pointer.touch && focus.target === 0;
+    const follow = s.followCursor && !isMobile && pointer.over && !pointer.dragging && !pointer.touch && focus.target === 0;
     const aimX = follow ? pointer.x : homeX;
     const aimY = follow ? pointer.y : homeY;
     if (!lens.ready) {
@@ -1093,7 +1125,7 @@ media.src = item.video;
         cardProgram.uniforms.uImage.value = slot.image;
         cardProgram.uniforms.uAlpha.value = draw.alpha;
         cardProgram.uniforms.uReady.value = slot.ready;
-        cardProgram.uniforms.uShift.value = reducedMotion ? 0 : Math.max(-1, Math.min(1, draw.rel / (width * 0.75)));
+        cardProgram.uniforms.uShift.value = reducedMotion || isMobile ? 0 : Math.max(-1, Math.min(1, draw.rel / (width * 0.75)));
         cardProgram.uniforms.uPlaceholder.value = slot.color;
         renderer.render({ scene: cardMesh, target, clear: first });
         first = false;
@@ -1125,10 +1157,10 @@ media.src = item.video;
       const inner = Math.max(4, s.reach * (spanW + spanH) * 0.5);
       lensUniforms.uInner.value = inner;
       lensUniforms.uOuter.value = inner * 1.6;
-      lensUniforms.uFlow.value = s.bend * (spanW + spanH) * 0.45;
+      lensUniforms.uFlow.value = isMobile ? 0 : s.bend * (spanW + spanH) * 0.45;
       lensUniforms.uCurl.value = s.curl === 'rise' ? 1 : s.curl === 'fall' ? -1 : 0;
-      lensUniforms.uDispersion.value = s.dispersion * 0.12 * (1 + Math.abs(deform) * liquidAmount * 1.2);
-      lensUniforms.uStrength.value = effects.strength * (1 - focusEase);
+      lensUniforms.uDispersion.value = isMobile ? 0 : s.dispersion * 0.12 * (1 + Math.abs(deform) * liquidAmount * 1.2);
+      lensUniforms.uStrength.value = isMobile ? 0 : effects.strength * (1 - focusEase);
       lensUniforms.uSceneAlpha.value = effects.sceneAlpha;
       renderer.render({ scene: lensMesh });
     }

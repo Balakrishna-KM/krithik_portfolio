@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+# Exclude videos larger than GitHub's 100 MB limit
+/Video Portfolio/1Retention edit/2.mp4
+/Video Portfolio/3Commercial reels/6.MOV
+/Video Portfolio/6CInematic Reels/1.mp4
+/Video Portfolio/6CInematic Reels/teaserout.mp4
+/Video Portfolio/Podcast/clip 1 cut_1.mp4

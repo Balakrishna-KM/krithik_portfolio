@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic editorial portfolio for a video editor and visual storyteller",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "start": "python -m http.server 5500"
+  },
+  "dependencies": {
+    "@fiddle-digital/string-tune": "^1.2.0"
+  }
+}

@@ -3,107 +3,106 @@ import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 
 export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
 
 export const DEFAULT_ITEMS = [
-  //1
-{
-    // src: 'assets/about_bg.jpg',
-    video: 'Video Portfolio/Ai Reels/1.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  // 1
+  {
+    src: 'https://vumbnail.com/1257585879.jpg',
+    vimeo: 'https://vimeo.com/1257585879',
+    alt: 'AI Reel 01',
+    title: 'AI Reel 01',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-
-//2
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/5Celebrity reels/5.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 2
+  {
+    src: 'https://vumbnail.com/1257583197.jpg',
+    vimeo: 'https://vimeo.com/1257583197',
+    alt: 'Celebrity Reel 01',
+    title: 'Celebrity Reel 01',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//3
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/4Content Reels/2.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 3
+  {
+    src: 'https://vumbnail.com/1257582568.jpg',
+    vimeo: 'https://vimeo.com/1257582568',
+    alt: 'Content Reel 02',
+    title: 'Content Reel 02',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//4
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/Podcast/clip 1 cut_1.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 4
+  {
+    src: 'https://vumbnail.com/1257580676.jpg',
+    vimeo: 'https://vimeo.com/1257580676',
+    alt: 'Podcast Clip 01',
+    title: 'Podcast Clip 01',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//5
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/4Content Reels/1.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 5
+  {
+    src: 'https://vumbnail.com/1257582565.jpg',
+    vimeo: 'https://vimeo.com/1257582565',
+    alt: 'Content Reel 01',
+    title: 'Content Reel 01',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//6
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/3Commercial reels/3Commercial reels',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 6
+  {
+    src: 'https://vumbnail.com/1257582292.jpg',
+    vimeo: 'https://vimeo.com/1257582292',
+    alt: 'Commercial Reel 01',
+    title: 'Commercial Reel 01',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//7
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/2Visual Effects reels/3.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 7
+  {
+    src: 'https://vumbnail.com/1257581193.jpg',
+    vimeo: 'https://vimeo.com/1257581193',
+    alt: 'VFX Reel 03',
+    title: 'VFX Reel 03',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//8
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/5Celebrity reels/2.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 8
+  {
+    src: 'https://vumbnail.com/1257583195.jpg',
+    vimeo: 'https://vimeo.com/1257583195',
+    alt: 'Celebrity Reel 02',
+    title: 'Celebrity Reel 02',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//9
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/3Commercial reels/11.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 9
+  {
+    src: 'https://vumbnail.com/1257582149.jpg',
+    vimeo: 'https://vimeo.com/1257582149',
+    alt: 'Commercial Reel 07',
+    title: 'Commercial Reel 07',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
-//10
-{
-    // src: 'Project Images/Social Media Reel.png',
-    video: 'Video Portfolio/Podcast/Reels 2.mp4',
-    alt: 'Social Media Reel',
-    title: 'Social Media Reel',
+  },
+  // 10
+  {
+    src: 'https://vumbnail.com/1257586650.jpg',
+    vimeo: 'https://vimeo.com/1257586650',
+    alt: 'Podcast Clip 02',
+    title: 'Podcast Clip 02',
     subtitle: 'Short-Form Vertical Edit',
     description: 'Short-Form Vertical Edit',
     link: ''
-},
+  }
 ];
 
 export const BEND_PRESETS = {

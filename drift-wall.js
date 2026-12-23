@@ -1,77 +1,73 @@
-// Vanilla JS port of React Bits DriftWall + 6-topic video data
-// Autoplays up to 6 visible videos at a time with thumbnail fallback (no black boxes)
+// Vanilla JS port of React Bits DriftWall + 6-topic Vimeo video data
+// Autoplays up to 6 visible videos at a time (Vimeo iframe + local mp4 fallback) with thumbnail fallback
 
 export const TOPIC_DRIFT_WALLS = {
   "Reels & Shorts": [
-    { title: "Content Reel 01", subtitle: "Reels & Shorts", video: "Video Portfolio/4Content Reels/Afrar.mp4" },
-    { title: "Content Reel 02", subtitle: "Reels & Shorts", video: "Video Portfolio/4Content Reels/1.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/4Content Reels/2.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/3Commercial reels/7.mp4" },
-    { title: "AI Reel 01", subtitle: "Reels & Shorts", video: "Video Portfolio/Ai Reels/1.mp4" },
-    // { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/3Commercial reels/7.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/4Content Reels/8.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/7Food Reels/Video-58394.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/7Food Reels/3.1.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/Architech reel/3.mp4" },
-    { title: "Content Reel 03", subtitle: "Reels & Shorts", video: "Video Portfolio/Bef vs after/i20.mp4" }
-
+    { title: "Content Reel 01", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257582565", image: "https://vumbnail.com/1257582565.jpg" },
+    { title: "Content Reel 02", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257582568", image: "https://vumbnail.com/1257582568.jpg" },
+    { title: "Content Reel 03", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257582566", image: "https://vumbnail.com/1257582566.jpg" },
+    { title: "Commercial Reel 01", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257582292", image: "https://vumbnail.com/1257582292.jpg" },
+    { title: "AI Reel 01", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257585879", image: "https://vumbnail.com/1257585879.jpg" },
+    { title: "Content Reel 04", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257582640", image: "https://vumbnail.com/1257582640.jpg" },
+    { title: "Food Reel 01", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257585837", image: "https://vumbnail.com/1257585837.jpg" },
+    { title: "Food Reel 02", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257585839", image: "https://vumbnail.com/1257585839.jpg" },
+    { title: "Architecture Reel 01", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257585917", image: "https://vumbnail.com/1257585917.jpg" },
+    { title: "Before vs After", subtitle: "Reels & Shorts", vimeo: "https://vimeo.com/1257586409", image: "https://vumbnail.com/1257586409.jpg" }
   ],
   "YouTube Editing": [
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/1Retention edit/9.mp4" },
-    { title: "Podcast Clip 01", subtitle: "YouTube Editing", video: "Video Portfolio/Podcast/Reels 2.mp4" },
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/1Retention edit/5.mp4" },
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/3Commercial reels/Sampla2.mp4" },
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/3Commercial reels/4.mp4" },
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/3Commercial reels/9.mp4" },
-    { title: "Retention Edit 01", subtitle: "YouTube Editing", video: "Video Portfolio/5Celebrity reels/4.mp4" }
-    
-
+    { title: "Retention Edit 01", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257580678", image: "https://vumbnail.com/1257580678.jpg" },
+    { title: "Podcast Clip 01", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257580676", image: "https://vumbnail.com/1257580676.jpg" },
+    { title: "Podcast Clip 02", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257586650", image: "https://vumbnail.com/1257586650.jpg" },
+    { title: "Retention Edit 02", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257580677", image: "https://vumbnail.com/1257580677.jpg" },
+    { title: "Retention Edit 03", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257579021", image: "https://vumbnail.com/1257579021.jpg" },
+    { title: "Commercial Reel 02", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257582176", image: "https://vumbnail.com/1257582176.jpg" },
+    { title: "Commercial Reel 03", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257582154", image: "https://vumbnail.com/1257582154.jpg" },
+    { title: "Celebrity Reel 02", subtitle: "YouTube Editing", vimeo: "https://vimeo.com/1257583195", image: "https://vumbnail.com/1257583195.jpg" }
   ],
   "Cinematic Films": [
-    { title: "Cinematic Reel 1", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/1.mp4" },
-    { title: "Cinematic Reel 2", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/2.mp4" },
-    { title: "Cinematic Reel 4", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/4.mp4" },
-    { title: "Cinematic Reel 5", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/5.mp4" },
-    { title: "Cinematic Reel 6", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/6.mp4" },
-    { title: "Cinematic Reel 7", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/7.mp4" },
-    { title: "Cinematic Reel 8", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/8.mp4" },
-    { title: "Cinematic Reel 9", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/9.mp4" },
-    { title: "Cinematic Reel OG", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/OG_.mp4" },
-    { title: "Cinematic Teaser", subtitle: "Cinematic Films", video: "Video Portfolio/6Cinematic Reels/teaserout.mp4" }
+    { title: "Cinematic Reel 1", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257585338", image: "https://vumbnail.com/1257585338.jpg" },
+    { title: "Cinematic Reel 2", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584977", image: "https://vumbnail.com/1257584977.jpg" },
+    { title: "Cinematic Reel 3", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257585182", image: "https://vumbnail.com/1257585182.jpg" },
+    { title: "Cinematic Reel 4", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257585010", image: "https://vumbnail.com/1257585010.jpg" },
+    { title: "Cinematic Reel 5", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584527", image: "https://vumbnail.com/1257584527.jpg" },
+    { title: "Cinematic Reel 6", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584444", image: "https://vumbnail.com/1257584444.jpg" },
+    { title: "Cinematic Reel 7", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584217", image: "https://vumbnail.com/1257584217.jpg" },
+    { title: "Cinematic Reel 8", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584219", image: "https://vumbnail.com/1257584219.jpg" },
+    { title: "Cinematic Reel 9", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584218", image: "https://vumbnail.com/1257584218.jpg" },
+    { title: "Cinematic Reel 10", subtitle: "Cinematic Films", vimeo: "https://vimeo.com/1257584220", image: "https://vumbnail.com/1257584220.jpg" }
   ],
   "Motion Graphics": [
-    { title: "VFX Reel 01", subtitle: "Motion Graphics", video: "Video Portfolio/2Visual Effects reels/1.mp4" },
-    { title: "VFX Reel 02", subtitle: "Motion Graphics", video: "Video Portfolio/2Visual Effects reels/4.mp4" },
-    { title: "VFX Reel 02", subtitle: "Motion Graphics", video: "Video Portfolio/2Visual Effects reels/5.mp4" },
-    { title: "VFX Reel 02", subtitle: "Motion Graphics", video: "Video Portfolio/2Visual Effects reels/3.mp4" },
-    { title: "VFX Reel 02", subtitle: "Motion Graphics", video: "Video Portfolio/2Visual Effects reels/2.mp4" },
-    { title: "VFX Reel 02", subtitle: "Motion Graphics", video: "Video Portfolio/6CInematic Reels/teaserout.mp4" }
-
-
+    { title: "VFX Reel 01", subtitle: "Motion Graphics", vimeo: "https://vimeo.com/1257581180", image: "https://vumbnail.com/1257581180.jpg" },
+    { title: "VFX Reel 02", subtitle: "Motion Graphics", vimeo: "https://vimeo.com/1257581195", image: "https://vumbnail.com/1257581195.jpg" },
+    { title: "VFX Reel 03", subtitle: "Motion Graphics", vimeo: "https://vimeo.com/1257581193", image: "https://vumbnail.com/1257581193.jpg" },
+    { title: "VFX Reel 04", subtitle: "Motion Graphics", vimeo: "https://vimeo.com/1257581194", image: "https://vumbnail.com/1257581194.jpg" },
+    { title: "Before vs After", subtitle: "Motion Graphics", vimeo: "https://vimeo.com/1257586409", image: "https://vumbnail.com/1257586409.jpg" }
   ],
   "Promotional Videos": [
-    { title: "Architecture Reel 01", subtitle: "Promotional Videos", video: "Video Portfolio/Architech reel/3.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/7Food Reels/1.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/3Commercial reels/11.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/4Content Reels/k1.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/1Retention edit/2.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/3Commercial reels/Snitch_1.mp4" },
-    { title: "Food Promo 01", subtitle: "Promotional Videos", video: "Video Portfolio/3Commercial reels/6.mp4" }
-
+    { title: "Architecture Reel 01", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257585917", image: "https://vumbnail.com/1257585917.jpg" },
+    { title: "Food Promo 01", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257585838", image: "https://vumbnail.com/1257585838.jpg" },
+    { title: "Commercial Reel 04", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257581928", image: "https://vumbnail.com/1257581928.jpg" },
+    { title: "Commercial Reel 05", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257581930", image: "https://vumbnail.com/1257581930.jpg" },
+    { title: "Commercial Reel 06", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257581929", image: "https://vumbnail.com/1257581929.jpg" },
+    { title: "Commercial Reel 07", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257582149", image: "https://vumbnail.com/1257582149.jpg" },
+    { title: "Commercial Reel 08", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257581931", image: "https://vumbnail.com/1257581931.jpg" },
+    { title: "Content Reel 05", subtitle: "Promotional Videos", vimeo: "https://vimeo.com/1257582642", image: "https://vumbnail.com/1257582642.jpg" }
   ],
   "Colour & Sound": [
-    { title: "Celebrity Reel 01", subtitle: "Colour & Sound", video: "Video Portfolio/5Celebrity reels/3.mp4" },
-    { title: "Celebrity Reel 01", subtitle: "Colour & Sound", video: "Video Portfolio/4Content Reels/5.2.mp4" },
-    { title: "Celebrity Reel 01", subtitle: "Colour & Sound", video: "Video Portfolio/3Commercial reels/Pub 7_1.mp4" },
-    { title: "Celebrity Reel 01", subtitle: "Colour & Sound", video: "Video Portfolio/2Visual Effects reels/1.mp4" },
-
-
-
+    { title: "Celebrity Reel 01", subtitle: "Colour & Sound", vimeo: "https://vimeo.com/1257583197", image: "https://vumbnail.com/1257583197.jpg" },
+    { title: "Celebrity Reel 03", subtitle: "Colour & Sound", vimeo: "https://vimeo.com/1257583196", image: "https://vumbnail.com/1257583196.jpg" },
+    { title: "Celebrity Reel 04", subtitle: "Colour & Sound", vimeo: "https://vimeo.com/1257583194", image: "https://vumbnail.com/1257583194.jpg" }
   ]
 };
 
 const MAX_LIVE_VIDEOS = 6;
 const thumbCache = new Map();
+
+function getVimeoId(url) {
+  if (!url) return null;
+  const match = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return match ? match[1] : (/^\d+$/.test(String(url)) ? String(url) : null);
+}
 
 function getVideoThumbnail(videoUrl) {
   if (thumbCache.has(videoUrl)) return thumbCache.get(videoUrl);
@@ -160,7 +156,7 @@ export function initDriftWall(container, options = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const containerHeight = container.clientHeight || 600;
 
-const columnItems = Array.from({ length: columns }, (_, c) => {
+  const columnItems = Array.from({ length: columns }, (_, c) => {
     const len = items.length;
     const start = Math.round((c * len) / columns) % len;
     return Array.from({ length: len }, (_, i) => items[(start + i) % len]);
@@ -211,7 +207,7 @@ const columnItems = Array.from({ length: columns }, (_, c) => {
   const trackEls = [];
   const allTiles = [];
   const tileItemMap = new WeakMap();
-  const liveVideos = new Map(); // tile -> <video>
+  const liveVideos = new Map(); // tile -> <video> | <iframe>
 
   columnItems.forEach((col, c) => {
     const colEl = document.createElement('div');
@@ -284,10 +280,30 @@ const columnItems = Array.from({ length: columns }, (_, c) => {
   const attachVideo = (tile) => {
     if (liveVideos.has(tile)) return;
     const item = tileItemMap.get(tile);
-    if (!item?.video) return;
+    if (!item?.video && !item?.vimeo) return;
 
     const inner = tile.querySelector('.drift-wall__inner');
     if (!inner) return;
+
+    const vimeoId = item.vimeo ? getVimeoId(item.vimeo) : null;
+
+    if (vimeoId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://player.vimeo.com/video/${vimeoId}?background=1&autoplay=1&loop=1&muted=1&autopause=0`;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.setAttribute('frameborder', '0');
+      iframe.style.cssText =
+        'position:absolute;top:50%;left:50%;width:177.78%;height:177.78%;' +
+        'transform:translate(-50%,-50%);border:0;z-index:2;pointer-events:none;' +
+        'opacity:0;transition:opacity 0.35s ease;';
+      iframe.addEventListener('load', () => {
+        iframe.style.opacity = '1';
+      }, { once: true });
+
+      inner.appendChild(iframe);
+      liveVideos.set(tile, iframe);
+      return;
+    }
 
     const vid = document.createElement('video');
     vid.src = encodeURI(item.video);
@@ -296,7 +312,9 @@ const columnItems = Array.from({ length: columns }, (_, c) => {
     vid.loop = true;
     vid.autoplay = true;
     vid.playsInline = true;
-    vid.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;opacity:0;transition:opacity 0.25s ease;';
+    vid.style.cssText =
+      'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' +
+      'z-index:2;pointer-events:none;opacity:0;transition:opacity 0.25s ease;';
     vid.addEventListener('playing', () => {
       vid.style.opacity = '1';
     }, { once: true });
@@ -307,12 +325,16 @@ const columnItems = Array.from({ length: columns }, (_, c) => {
   };
 
   const detachVideo = (tile) => {
-    const vid = liveVideos.get(tile);
-    if (!vid) return;
-    vid.pause();
-    vid.removeAttribute('src');
-    vid.load();
-    vid.remove();
+    const media = liveVideos.get(tile);
+    if (!media) return;
+    if (media.tagName === 'VIDEO') {
+      media.pause();
+      media.removeAttribute('src');
+      media.load();
+    } else {
+      media.src = 'about:blank';
+    }
+    media.remove();
     liveVideos.delete(tile);
   };
 

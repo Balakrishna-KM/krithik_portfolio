@@ -559,15 +559,13 @@
     <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10">
       <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
      <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
-  <video
-    src="Video Portfolio/6CInematic Reels/4.mp4"
-    poster="?v=10"
-    autoplay
-    muted
-    loop
-    playsinline
-    class="w-full h-full object-cover object-center"
-  ></video>
+<iframe
+  src="https://player.vimeo.com/video/1257584219?background=1&autoplay=1&loop=1&muted=1"
+  frameborder="0"
+  allow="autoplay; fullscreen; picture-in-picture"
+  class="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+  title="About background video"
+></iframe>
   <div class="absolute inset-0 bg-black/25"></div>
 </div>
 
@@ -1042,115 +1040,131 @@
   </section>
   <!-- END: Services Section -->
 
-<!-- BEGIN: Feedback Section (Private — Saved to Google Sheet) -->
+<!-- BEGIN: Feedback Section (Split Left Form + Right Reviews) -->
 <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20" data-purpose="feedback-section" id="feedback">
   <!-- Section Header -->
   <div class="text-center max-w-2xl mx-auto mb-12">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-widest uppercase text-neutral-600 mb-4">
       <span class="w-1.5 h-1.5 rounded-full bg-black"></span>
-      <span>PRIVATE FEEDBACK</span>
+      <span>CLIENT REVIEWS</span>
     </div>
     <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
       SHARE YOUR <span class="metallic-title">THOUGHTS</span>
     </h2>
     <p class="text-xs uppercase font-medium tracking-wider text-neutral-500 mt-3">
-      Your feedback is sent privately and helps me improve every edit.
+      Leave a review on the left — feedback appears live on the right.
     </p>
   </div>
 
-  <!-- Centered Feedback Form Card -->
-  <div class="max-w-xl mx-auto bg-[#0D0D0D] text-white rounded-3xl p-7 md:p-9 shadow-2xl border border-neutral-800">
-    <div class="mb-6 pb-5 border-b border-white/10">
-      <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-400">LEAVE A REVIEW</span>
-      <h3 class="text-xl font-black uppercase tracking-tight text-white mt-1">HOW WAS THE EDIT?</h3>
+  <!-- Split Container: Starts centered, smoothly slides left & reveals reviews on right -->
+  <div id="feedback-split" class="feedback-split">
+    
+    <!-- LEFT: Feedback Form Card -->
+    <div class="feedback-form-wrap bg-[#0D0D0D] text-white rounded-3xl p-7 md:p-9 shadow-2xl border border-neutral-800">
+      <div class="mb-6 pb-5 border-b border-white/10">
+        <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-400">LEAVE A REVIEW</span>
+        <h3 class="text-xl font-black uppercase tracking-tight text-white mt-1">HOW WAS THE EDIT?</h3>
+      </div>
+
+      <form id="feedback-form" class="space-y-5">
+        <!-- Name & Role -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fb-name" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Your Name *</label>
+            <input
+              type="text"
+              id="fb-name"
+              required
+              placeholder="Alex Rivera"
+              class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition"
+            />
+          </div>
+          <div>
+            <label for="fb-role" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Role / Channel</label>
+            <input
+              type="text"
+              id="fb-role"
+              placeholder="Creator / Brand"
+              class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Star Rating -->
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Rating *</label>
+          <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15">
+            <div id="fb-stars" class="flex items-center gap-2" role="radiogroup" aria-label="Rating">
+              <button type="button" data-value="1" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="1 star">★</button>
+              <button type="button" data-value="2" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="2 stars">★</button>
+              <button type="button" data-value="3" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="3 stars">★</button>
+              <button type="button" data-value="4" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="4 stars">★</button>
+              <button type="button" data-value="5" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="5 stars">★</button>
+            </div>
+            <span id="fb-rating-label" class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Select rating</span>
+          </div>
+          <input type="hidden" id="fb-rating" value="0" />
+        </div>
+
+        <!-- Category Tag Pills -->
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Project Type</label>
+          <div id="fb-tags" class="flex flex-wrap gap-2">
+            <button type="button" data-tag="Short-form Reels" class="feedback-tag-btn active px-3.5 py-1.5 rounded-full border border-white/25 bg-white text-black text-[10px] font-bold uppercase tracking-wider transition">
+              Reels &amp; Shorts
+            </button>
+            <button type="button" data-tag="YouTube Editing" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
+              YouTube Edit
+            </button>
+            <button type="button" data-tag="Cinematic Film" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
+              Cinematic
+            </button>
+            <button type="button" data-tag="Motion Graphics" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
+              Motion Graphics
+            </button>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label for="fb-message" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Feedback *</label>
+          <textarea
+            id="fb-message"
+            rows="4"
+            required
+            placeholder="Share what stood out about pacing, cuts, colour, sound, or collaboration..."
+            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-extrabold tracking-widest uppercase transition-all transform hover:scale-[1.01] active:scale-[0.99] inline-flex items-center justify-center gap-2"
+        >
+          <span>Post Review</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14m-7-7l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </form>
     </div>
 
-    <form id="feedback-form" class="space-y-5">
-      <!-- Name & Role -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label for="fb-name" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Your Name *</label>
-          <input
-            type="text"
-            id="fb-name"
-            required
-            placeholder="Alex Rivera"
-            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition"
-          />
-        </div>
-        <div>
-          <label for="fb-role" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Role / Channel</label>
-          <input
-            type="text"
-            id="fb-role"
-            placeholder="Creator / Brand"
-            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition"
-          />
-        </div>
+    <!-- RIGHT: Reviews Panel (Reveals smoothly) -->
+    <div class="feedback-list-wrap">
+      <div class="flex items-center justify-between mb-4 px-1">
+        <span id="feedback-count" class="text-[11px] font-bold tracking-widest uppercase text-neutral-500">
+          0 REVIEWS
+        </span>
+        <span id="feedback-avg" class="px-3 py-1 rounded-full bg-black text-white text-[11px] font-bold tracking-wider">
+          — ★
+        </span>
       </div>
-
-      <!-- Star Rating -->
-      <div>
-        <label class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Rating *</label>
-        <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15">
-          <div id="fb-stars" class="flex items-center gap-2" role="radiogroup" aria-label="Rating">
-            <button type="button" data-value="1" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="1 star">★</button>
-            <button type="button" data-value="2" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="2 stars">★</button>
-            <button type="button" data-value="3" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="3 stars">★</button>
-            <button type="button" data-value="4" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="4 stars">★</button>
-            <button type="button" data-value="5" class="rating-star text-2xl text-neutral-600 focus:outline-none" aria-label="5 stars">★</button>
-          </div>
-          <span id="fb-rating-label" class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Select rating</span>
-        </div>
-        <input type="hidden" id="fb-rating" value="0" />
+      <div id="feedback-list" class="space-y-4 max-h-[600px] overflow-y-auto pr-1 no-scrollbar">
+        <!-- Review cards injected dynamically by JS -->
       </div>
+    </div>
 
-      <!-- Category Tag Pills -->
-      <div>
-        <label class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Project Type</label>
-        <div id="fb-tags" class="flex flex-wrap gap-2">
-          <button type="button" data-tag="Short-form Reels" class="feedback-tag-btn active px-3.5 py-1.5 rounded-full border border-white/25 bg-white text-black text-[10px] font-bold uppercase tracking-wider transition">
-            Reels &amp; Shorts
-          </button>
-          <button type="button" data-tag="YouTube Editing" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
-            YouTube Edit
-          </button>
-          <button type="button" data-tag="Cinematic Film" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
-            Cinematic
-          </button>
-          <button type="button" data-tag="Motion Graphics" class="feedback-tag-btn px-3.5 py-1.5 rounded-full border border-white/20 text-neutral-300 hover:border-white text-[10px] font-bold uppercase tracking-wider transition">
-            Motion Graphics
-          </button>
-        </div>
-      </div>
-
-      <!-- Message -->
-      <div>
-        <label for="fb-message" class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Feedback *</label>
-        <textarea
-          id="fb-message"
-          rows="4"
-          required
-          placeholder="Share what stood out about pacing, cuts, colour, sound, or collaboration..."
-          class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white focus:bg-white/10 transition resize-none"
-        ></textarea>
-      </div>
-
-      <!-- Submit Button -->
-      <button
-        type="submit"
-        class="w-full py-3.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-extrabold tracking-widest uppercase transition-all transform hover:scale-[1.01] active:scale-[0.99] inline-flex items-center justify-center gap-2"
-      >
-        <span>Send Feedback</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M5 12h14m-7-7l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-      </button>
-
-      <p class="text-[10px] text-center tracking-wider uppercase text-neutral-500">
-        Sent privately to the portfolio owner
-      </p>
-    </form>
   </div>
 </section>
 <!-- END: Feedback Section -->
@@ -1415,6 +1429,15 @@
       }
     }
 
+
+
+// Helper to extract Vimeo ID from any Vimeo URL
+    function getVimeoId(url) {
+      if (!url) return null;
+      const match = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      return match ? match[1] : (/^\d+$/.test(String(url)) ? String(url) : null);
+    }
+
     // Modal Handlers
     function openProjectModal(itemOrKey) {
       let data = null;
@@ -1429,33 +1452,47 @@
       const title = data.title || 'PROJECT DETAILS';
       document.getElementById('modal-project-category').innerText = category;
       document.getElementById('modal-project-title').innerText = title;
-      
-     
-let html = '';
 
-if (data.video) {
-  html += `
-    <div class="w-full rounded-2xl overflow-hidden border border-neutral-200/80 bg-black shadow-inner">
-      <video
-        src="${encodeURI(data.video)}"
-        controls
-        autoplay
-        muted
-        playsinline
-        preload="metadata"
-        class="w-full max-h-[70vh] object-contain"
-      >
-        Your browser does not support video playback.
-      </video>
-    </div>
-  `;
-} else if (data.src) {
-  html += `
-    <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
-      <img src="${data.src}" alt="${data.alt || title}" class="w-full h-full object-cover object-top" />
-    </div>
-  `;
-}
+      let html = '';
+      const vimeoId = data.vimeo ? getVimeoId(data.vimeo) : null;
+
+      if (vimeoId) {
+        html += `
+          <div class="w-full max-w-[360px] mx-auto rounded-2xl overflow-hidden border border-neutral-200/80 bg-black shadow-inner">
+            <div style="position:relative; padding-top:177.78%; width:100%;">
+              <iframe
+                src="https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0"
+                style="position:absolute; top:0; left:0; width:100%; height:100%;"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        `;
+      } else if (data.video) {
+        html += `
+          <div class="w-full rounded-2xl overflow-hidden border border-neutral-200/80 bg-black shadow-inner">
+            <video
+              src="${encodeURI(data.video)}"
+              controls
+              autoplay
+              muted
+              playsinline
+              preload="metadata"
+              class="w-full max-h-[70vh] object-contain"
+            >
+              Your browser does not support video playback.
+            </video>
+          </div>
+        `;
+      } else if (data.src || data.image) {
+        html += `
+          <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
+            <img src="${data.src || data.image}" alt="${data.alt || title}" class="w-full h-full object-cover object-top" />
+          </div>
+        `;
+      }
 
       if (data.description) {
         html += `<p class="text-neutral-600 leading-relaxed font-normal text-sm sm:text-base text-center max-w-xl mx-auto">${data.description}</p>`;
@@ -1525,6 +1562,7 @@ if (data.video) {
       setTimeout(() => {
         if (modal.classList.contains('opacity-0')) {
           modal.classList.add('pointer-events-none');
+          document.getElementById('modal-project-body').innerHTML = ''; // Stop Vimeo audio
         }
       }, 400);
     }

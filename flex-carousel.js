@@ -5,8 +5,8 @@ export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto
 export const DEFAULT_ITEMS = [
   // 1
   {
-    src: 'https://vumbnail.com/1257585879.jpg',
-    video: 'https://vimeo.com/1257585879', // Replace with direct .mp4 URL to autoplay in WebGL
+    src: './assets/thumbs/reel-01.jpg',
+    video: 'https://vimeo.com/1257585879', // Replace with direct .mp4 URL to autoplay
     vimeo: 'https://vimeo.com/1257585879',
     alt: 'AI Reel 01',
     title: 'AI Reel 01',
@@ -16,7 +16,7 @@ export const DEFAULT_ITEMS = [
   },
   // 2
   {
-    src: 'https://vumbnail.com/1257583197.jpg',
+    src: './assets/thumbs/reel-02.jpg',
     video: 'https://vimeo.com/1257583197',
     vimeo: 'https://vimeo.com/1257583197',
     alt: 'Celebrity Reel 01',
@@ -27,7 +27,7 @@ export const DEFAULT_ITEMS = [
   },
   // 3
   {
-    src: 'https://vumbnail.com/1257582568.jpg',
+    src: './assets/thumbs/reel-03.jpg',
     video: 'https://vimeo.com/1257582568',
     vimeo: 'https://vimeo.com/1257582568',
     alt: 'Content Reel 02',
@@ -38,7 +38,7 @@ export const DEFAULT_ITEMS = [
   },
   // 4
   {
-    src: 'https://vumbnail.com/1257580676.jpg',
+    src: './assets/thumbs/reel-04.jpg',
     video: 'https://vimeo.com/1257580676',
     vimeo: 'https://vimeo.com/1257580676',
     alt: 'Podcast Clip 01',
@@ -49,7 +49,7 @@ export const DEFAULT_ITEMS = [
   },
   // 5
   {
-    src: 'https://vumbnail.com/1257582565.jpg',
+    src: './assets/thumbs/reel-05.jpg',
     video: 'https://vimeo.com/1257582565',
     vimeo: 'https://vimeo.com/1257582565',
     alt: 'Content Reel 01',
@@ -60,7 +60,7 @@ export const DEFAULT_ITEMS = [
   },
   // 6
   {
-    src: 'https://vumbnail.com/1257582292.jpg',
+    src: './assets/thumbs/reel-06.jpg',
     video: 'https://vimeo.com/1257582292',
     vimeo: 'https://vimeo.com/1257582292',
     alt: 'Commercial Reel 01',
@@ -71,7 +71,7 @@ export const DEFAULT_ITEMS = [
   },
   // 7
   {
-    src: 'https://vumbnail.com/1257581193.jpg',
+    src: './assets/thumbs/reel-07.jpg',
     video: 'https://vimeo.com/1257581193',
     vimeo: 'https://vimeo.com/1257581193',
     alt: 'VFX Reel 03',
@@ -82,7 +82,7 @@ export const DEFAULT_ITEMS = [
   },
   // 8
   {
-    src: 'https://vumbnail.com/1257583195.jpg',
+    src: './assets/thumbs/reel-08.jpg',
     video: 'https://vimeo.com/1257583195',
     vimeo: 'https://vimeo.com/1257583195',
     alt: 'Celebrity Reel 02',
@@ -93,7 +93,7 @@ export const DEFAULT_ITEMS = [
   },
   // 9
   {
-    src: 'https://vumbnail.com/1257582149.jpg',
+    src: './assets/thumbs/reel-09.jpg',
     video: 'https://vimeo.com/1257582149',
     vimeo: 'https://vimeo.com/1257582149',
     alt: 'Commercial Reel 07',
@@ -104,7 +104,7 @@ export const DEFAULT_ITEMS = [
   },
   // 10
   {
-    src: 'https://vumbnail.com/1257586650.jpg',
+    src: './assets/thumbs/reel-10.jpg',
     video: 'https://vimeo.com/1257586650',
     vimeo: 'https://vimeo.com/1257586650',
     alt: 'Podcast Clip 02',
@@ -114,7 +114,6 @@ export const DEFAULT_ITEMS = [
     link: ''
   }
 ];
-
 export const BEND_PRESETS = {
   liquid: {
     lensWidth: 0.74,

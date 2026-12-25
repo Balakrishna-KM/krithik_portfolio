@@ -6,7 +6,7 @@ export const DEFAULT_ITEMS = [
   // 1
   {
     src: 'https://vumbnail.com/1257585879.jpg',
-    video: 'https://vimeo.com/1257585879', // Paste direct .mp4 URL here to autoplay
+    video: 'https://vimeo.com/1257585879', // Replace with direct .mp4 URL to autoplay in WebGL
     vimeo: 'https://vimeo.com/1257585879',
     alt: 'AI Reel 01',
     title: 'AI Reel 01',
@@ -166,10 +166,19 @@ export const BEND_PRESETS = {
   }
 };
 
-const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
+// Updated portrait aspect ratio for vertical short-form reels
+const FIT_ASPECT = { portrait: 0.62, square: 1, landscape: 4 / 3 };
 const TAPS = 12;
 const PIXEL_BUDGET = 4.5e6;
 const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };
+
+const isDirectVideoUrl = (url = '') => {
+  const clean = url.trim().toLowerCase();
+  if (!clean) return false;
+  // Standard vimeo.com/<id> webpage links cannot be decoded inside <video>
+  if (/^https?:\/\/(www\.)?vimeo\.com\/\d+/.test(clean)) return false;
+  return true;
+};
 
 const wrap = (value, size) => ((((value + size / 2) % size) + size) % size) - size / 2;
 const clamp01 = (value) => Math.min(Math.max(value, 0), 1);
@@ -195,6 +204,7 @@ void main() {
 }
 `;
 
+// Updated fragment shader: removes extra 1.08 zoom and biases vertical crop upward (0.72)
 const cardFragment = `#version 300 es
 precision highp float;
 uniform sampler2D tMap;
@@ -221,11 +231,16 @@ void main() {
   vec2 local = vLocal / uSize + 0.5;
   float cardAspect = uSize.x / uSize.y;
   float imageAspect = uImage.x / max(uImage.y, 1.0);
-  vec2 scale = imageAspect > cardAspect ? vec2(cardAspect / imageAspect, 1.0) : vec2(1.0, imageAspect / cardAspect);
-  scale /= 1.08;
+  vec2 scale = imageAspect > cardAspect
+    ? vec2(cardAspect / imageAspect, 1.0)
+    : vec2(1.0, imageAspect / cardAspect);
+
   vec2 uv = vec2(local.x, 1.0 - local.y);
-  uv = (uv - 0.5) * scale + 0.5;
+  // Center horizontally; bias vertically toward top so faces/heads stay framed
+  vec2 offset = (1.0 - scale) * vec2(0.5, 0.72);
+  uv = uv * scale + offset;
   uv.x += uShift * (1.0 - scale.x) * 0.5;
+
   vec3 image = texture(tMap, uv).rgb;
   vec3 color = mix(uPlaceholder, image, uReady);
   float alpha = mask * uAlpha;
@@ -325,7 +340,7 @@ export function initFlexCarousel(container, options = {}) {
     cardHeight: options.cardHeight !== undefined ? options.cardHeight : 0.5,
     gap: options.gap !== undefined ? options.gap : 12,
     radius: options.radius !== undefined ? options.radius : 0,
-    fit: options.fit || 'natural',
+    fit: options.fit || 'portrait', // Default to portrait so vertical reels aren't cropped wide
     lensWidth: pick(options.lensWidth, 'lensWidth'),
     lensHeight: pick(options.lensHeight, 'lensHeight'),
     tilt: pick(options.tilt, 'tilt'),
@@ -348,10 +363,9 @@ export function initFlexCarousel(container, options = {}) {
   container.style.setProperty('--flex-carousel-half', `${Math.min(Math.max(settings.cardHeight, 0.05), 1) * 50}%`);
   container.setAttribute('role', 'region');
   container.setAttribute('aria-roledescription', 'carousel');
-  container.setAttribute('aria-label', 'Image carousel');
+  container.setAttribute('aria-label', 'Video carousel');
   container.setAttribute('tabIndex', '0');
 
-  // Caption UI DOM
   let captionEl = null;
   let titleEl = null;
   let subtitleEl = null;
@@ -424,7 +438,7 @@ export function initFlexCarousel(container, options = {}) {
     }
 
     if (liveEl) {
-      const label = current.title || current.alt || `Image ${index + 1}`;
+      const label = current.title || current.alt || `Item ${index + 1}`;
       liveEl.innerText = `${label}, ${index + 1} of ${items.length}`;
     }
   }
@@ -568,7 +582,7 @@ export function initFlexCarousel(container, options = {}) {
       item,
       index,
       texture,
-      aspect: 0.8,
+      aspect: 0.62,
       loaded: false,
       failed: false,
       ready: 0,
@@ -582,7 +596,7 @@ export function initFlexCarousel(container, options = {}) {
     let animationId = null;
     let disposed = false;
 
-    const isVideo = Boolean(item.video && item.video.trim());
+    const isVideo = isDirectVideoUrl(item.video);
 
     const updateTexture = () => {
       if (disposed || !alive || !slots.includes(slot)) return;
@@ -602,7 +616,12 @@ export function initFlexCarousel(container, options = {}) {
     };
 
     const loadFallbackImage = () => {
-      if (disposed || !alive) return;
+      if (disposed || !alive || !item.src) {
+        slot.failed = true;
+        dirty = true;
+        start();
+        return;
+      }
       const fallback = new Image();
       fallback.crossOrigin = 'anonymous';
       fallback.decoding = 'async';
@@ -625,6 +644,9 @@ export function initFlexCarousel(container, options = {}) {
     };
 
     if (isVideo) {
+      // Load thumbnail immediately so the card is never grey while the video buffers
+      loadFallbackImage();
+
       media = document.createElement('video');
       media.crossOrigin = 'anonymous';
       media.muted = true;
@@ -642,8 +664,16 @@ export function initFlexCarousel(container, options = {}) {
       media.setAttribute('webkit-playsinline', '');
       media.src = item.video;
 
-      media.addEventListener('loadeddata', updateTexture, { once: true });
-      media.addEventListener('error', loadFallbackImage, { once: true });
+      media.addEventListener('loadeddata', () => {
+        updateTexture();
+        media.play().catch((error) => {
+          console.warn('Video autoplay blocked:', error);
+        });
+      }, { once: true });
+
+      media.addEventListener('error', () => {
+        console.warn('Video failed to load, keeping thumbnail:', item.video);
+      }, { once: true });
 
       const updateVideoFrame = () => {
         if (disposed || !alive) return;
@@ -662,16 +692,6 @@ export function initFlexCarousel(container, options = {}) {
         }
       };
 
-      media.addEventListener(
-        'canplay',
-        () => {
-          media.play().catch((error) => {
-            console.warn('Video autoplay blocked:', error);
-          });
-        },
-        { once: true }
-      );
-
       media.load();
 
       if (media.requestVideoFrameCallback) {
@@ -680,24 +700,13 @@ export function initFlexCarousel(container, options = {}) {
         animationId = requestAnimationFrame(updateVideoFrame);
       }
     } else {
-      media = new Image();
-      media.crossOrigin = 'anonymous';
-      media.decoding = 'async';
-
-      media.onload = updateTexture;
-      media.onerror = () => {
-        slot.failed = true;
-        dirty = true;
-        start();
-      };
-
-      media.src = item.src;
+      loadFallbackImage();
     }
 
     slot.dispose = () => {
       disposed = true;
 
-      if (videoFrameId !== null && media.cancelVideoFrameCallback) {
+      if (videoFrameId !== null && media?.cancelVideoFrameCallback) {
         media.cancelVideoFrameCallback(videoFrameId);
       }
 
@@ -705,13 +714,10 @@ export function initFlexCarousel(container, options = {}) {
         cancelAnimationFrame(animationId);
       }
 
-      if (isVideo) {
+      if (isVideo && media) {
         media.pause();
         media.removeAttribute('src');
         media.load();
-      } else {
-        media.onload = null;
-        media.onerror = null;
       }
 
       gl.deleteTexture(texture.texture);

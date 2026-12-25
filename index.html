@@ -1803,16 +1803,16 @@
   <!-- Vimeo Link Autoplay Carousel (No local video/thumbnail files needed) -->
   <script type="module">
     const VIMEO_ITEMS = [
-      { vimeo: '1257585879', },
-      { vimeo: '1257583197', },
-      { vimeo: '1257582568', },
-      { vimeo: '1257580676', },
-      { vimeo: '1257582565', },
-      { vimeo: '1257582292', },
-      { vimeo: '1257581193', },
-      { vimeo: '1257583195', },
-      { vimeo: '1257582149', },
-      { vimeo: '1257586650', }
+      { vimeo: '1257585879', title: 'AI Reel 01', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257583197', title: 'Celebrity Reel 01', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257582568', title: 'Content Reel 02', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257580676', title: 'Podcast Clip 01', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257582565', title: 'Content Reel 01', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257582292', title: 'Commercial Reel 01', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257581193', title: 'VFX Reel 03', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257583195', title: 'Celebrity Reel 02', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257582149', title: 'Commercial Reel 07', subtitle: 'Short-Form Vertical Edit' },
+      { vimeo: '1257586650', title: 'Podcast Clip 02', subtitle: 'Short-Form Vertical Edit' }
     ];
 
     function startVimeoCarousel() {
@@ -1829,12 +1829,9 @@
             frameborder="0"
             allow="autoplay; fullscreen; picture-in-picture"
             class="w-full h-full pointer-events-none"
-            title="${item.title}"
+            title="${item.title || 'Reel'}"
           ></iframe>
-          <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/30 to-transparent text-white pointer-events-none">
-            <div class="text-sm font-bold leading-tight">${item.title}</div>
-            <div class="text-[11px] text-neutral-300">${item.subtitle}</div>
-          </div>
+        
         </div>
       `).join('');
 

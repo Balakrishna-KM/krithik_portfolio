@@ -2,11 +2,13 @@ import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 
 
 export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
 
+// Place your actual exported thumbnails in ./assets/thumbs/
+// and your H.264 .mp4 clips in ./assets/videos/
 export const DEFAULT_ITEMS = [
   // 1
   {
     src: './assets/thumbs/reel-01.jpg',
-    video: 'https://vimeo.com/1257585879', // Replace with direct .mp4 URL to autoplay
+    video: 'https://vimeo.com/1257585879',
     vimeo: 'https://vimeo.com/1257585879',
     alt: 'AI Reel 01',
     title: 'AI Reel 01',
@@ -17,7 +19,7 @@ export const DEFAULT_ITEMS = [
   // 2
   {
     src: './assets/thumbs/reel-02.jpg',
-    video: 'https://vimeo.com/1257583197',
+    video: './assets/videos/reel-02.mp4',
     vimeo: 'https://vimeo.com/1257583197',
     alt: 'Celebrity Reel 01',
     title: 'Celebrity Reel 01',
@@ -28,7 +30,7 @@ export const DEFAULT_ITEMS = [
   // 3
   {
     src: './assets/thumbs/reel-03.jpg',
-    video: 'https://vimeo.com/1257582568',
+    video: './assets/videos/reel-03.mp4',
     vimeo: 'https://vimeo.com/1257582568',
     alt: 'Content Reel 02',
     title: 'Content Reel 02',
@@ -39,7 +41,7 @@ export const DEFAULT_ITEMS = [
   // 4
   {
     src: './assets/thumbs/reel-04.jpg',
-    video: 'https://vimeo.com/1257580676',
+    video: './assets/videos/reel-04.mp4',
     vimeo: 'https://vimeo.com/1257580676',
     alt: 'Podcast Clip 01',
     title: 'Podcast Clip 01',
@@ -50,7 +52,7 @@ export const DEFAULT_ITEMS = [
   // 5
   {
     src: './assets/thumbs/reel-05.jpg',
-    video: 'https://vimeo.com/1257582565',
+    video: './assets/videos/reel-05.mp4',
     vimeo: 'https://vimeo.com/1257582565',
     alt: 'Content Reel 01',
     title: 'Content Reel 01',
@@ -61,7 +63,7 @@ export const DEFAULT_ITEMS = [
   // 6
   {
     src: './assets/thumbs/reel-06.jpg',
-    video: 'https://vimeo.com/1257582292',
+    video: './assets/videos/reel-06.mp4',
     vimeo: 'https://vimeo.com/1257582292',
     alt: 'Commercial Reel 01',
     title: 'Commercial Reel 01',
@@ -72,7 +74,7 @@ export const DEFAULT_ITEMS = [
   // 7
   {
     src: './assets/thumbs/reel-07.jpg',
-    video: 'https://vimeo.com/1257581193',
+    video: './assets/videos/reel-07.mp4',
     vimeo: 'https://vimeo.com/1257581193',
     alt: 'VFX Reel 03',
     title: 'VFX Reel 03',
@@ -83,7 +85,7 @@ export const DEFAULT_ITEMS = [
   // 8
   {
     src: './assets/thumbs/reel-08.jpg',
-    video: 'https://vimeo.com/1257583195',
+    video: './assets/videos/reel-08.mp4',
     vimeo: 'https://vimeo.com/1257583195',
     alt: 'Celebrity Reel 02',
     title: 'Celebrity Reel 02',
@@ -94,7 +96,7 @@ export const DEFAULT_ITEMS = [
   // 9
   {
     src: './assets/thumbs/reel-09.jpg',
-    video: 'https://vimeo.com/1257582149',
+    video: './assets/videos/reel-09.mp4',
     vimeo: 'https://vimeo.com/1257582149',
     alt: 'Commercial Reel 07',
     title: 'Commercial Reel 07',
@@ -105,7 +107,7 @@ export const DEFAULT_ITEMS = [
   // 10
   {
     src: './assets/thumbs/reel-10.jpg',
-    video: 'https://vimeo.com/1257586650',
+    video: './assets/videos/reel-10.mp4',
     vimeo: 'https://vimeo.com/1257586650',
     alt: 'Podcast Clip 02',
     title: 'Podcast Clip 02',
@@ -114,6 +116,7 @@ export const DEFAULT_ITEMS = [
     link: ''
   }
 ];
+
 export const BEND_PRESETS = {
   liquid: {
     lensWidth: 0.74,
@@ -165,8 +168,8 @@ export const BEND_PRESETS = {
   }
 };
 
-// Updated portrait aspect ratio for vertical short-form reels
-const FIT_ASPECT = { portrait: 0.62, square: 1, landscape: 4 / 3 };
+// Exact 9:16 portrait aspect ratio for vertical short-form reels
+const FIT_ASPECT = { portrait: 9 / 16, square: 1, landscape: 4 / 3 };
 const TAPS = 12;
 const PIXEL_BUDGET = 4.5e6;
 const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };
@@ -174,8 +177,8 @@ const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35
 const isDirectVideoUrl = (url = '') => {
   const clean = url.trim().toLowerCase();
   if (!clean) return false;
-  // Standard vimeo.com/<id> webpage links cannot be decoded inside <video>
-  if (/^https?:\/\/(www\.)?vimeo\.com\/\d+/.test(clean)) return false;
+  // Block standard vimeo.com/<id> webpage URLs (even if .mp4 is appended)
+  if (/^https?:\/\/(www\.)?vimeo\.com\/\d+(\.mp4)?(\?.*)?$/.test(clean)) return false;
   return true;
 };
 
@@ -203,7 +206,7 @@ void main() {
 }
 `;
 
-// Updated fragment shader: removes extra 1.08 zoom and biases vertical crop upward (0.72)
+// Correct cover framing without extra zoom and with slight upward bias for faces
 const cardFragment = `#version 300 es
 precision highp float;
 uniform sampler2D tMap;
@@ -228,14 +231,13 @@ void main() {
   float sd = roundedBox(vLocal, uSize * 0.5, min(uRadius, min(uSize.x, uSize.y) * 0.5));
   float mask = clamp(0.5 - sd * uDpr, 0.0, 1.0);
   vec2 local = vLocal / uSize + 0.5;
-  float cardAspect = uSize.x / uSize.y;
+  float cardAspect = uSize.x / max(uSize.y, 1.0);
   float imageAspect = uImage.x / max(uImage.y, 1.0);
   vec2 scale = imageAspect > cardAspect
     ? vec2(cardAspect / imageAspect, 1.0)
     : vec2(1.0, imageAspect / cardAspect);
 
   vec2 uv = vec2(local.x, 1.0 - local.y);
-  // Center horizontally; bias vertically toward top so faces/heads stay framed
   vec2 offset = (1.0 - scale) * vec2(0.5, 0.72);
   uv = uv * scale + offset;
   uv.x += uShift * (1.0 - scale.x) * 0.5;
@@ -336,10 +338,10 @@ export function initFlexCarousel(container, options = {}) {
 
   const settings = {
     intro: options.intro || 'rise',
-    cardHeight: options.cardHeight !== undefined ? options.cardHeight : 0.5,
+    cardHeight: options.cardHeight !== undefined ? options.cardHeight : 0.55,
     gap: options.gap !== undefined ? options.gap : 12,
     radius: options.radius !== undefined ? options.radius : 0,
-    fit: options.fit || 'portrait', // Default to portrait so vertical reels aren't cropped wide
+    fit: options.fit || 'portrait',
     lensWidth: pick(options.lensWidth, 'lensWidth'),
     lensHeight: pick(options.lensHeight, 'lensHeight'),
     tilt: pick(options.tilt, 'tilt'),
@@ -581,16 +583,17 @@ export function initFlexCarousel(container, options = {}) {
       item,
       index,
       texture,
-      aspect: 0.62,
+      aspect: 9 / 16,
       loaded: false,
+      videoReady: false,
       failed: false,
       ready: 0,
       color: [0.5, 0.5, 0.5],
-      image: [1, 1],
+      image: [9, 16],
       dispose: () => {}
     };
 
-    let media;
+    let media = null;
     let videoFrameId = null;
     let animationId = null;
     let disposed = false;
@@ -598,17 +601,17 @@ export function initFlexCarousel(container, options = {}) {
     const isVideo = isDirectVideoUrl(item.video);
 
     const updateTexture = () => {
-      if (disposed || !alive || !slots.includes(slot)) return;
+      if (disposed || !alive || !slots.includes(slot) || !media) return;
 
       texture.image = media;
       texture.update();
 
       slot.image = [
-        media.videoWidth || media.naturalWidth || 1,
-        media.videoHeight || media.naturalHeight || 1
+        media.videoWidth || media.naturalWidth || 9,
+        media.videoHeight || media.naturalHeight || 16
       ];
 
-      slot.aspect = slot.image[0] / slot.image[1];
+      slot.aspect = slot.image[0] / Math.max(slot.image[1], 1);
       slot.loaded = true;
       dirty = true;
       start();
@@ -626,15 +629,19 @@ export function initFlexCarousel(container, options = {}) {
       fallback.decoding = 'async';
       fallback.onload = () => {
         if (disposed || !alive || !slots.includes(slot)) return;
-        texture.image = fallback;
-        texture.update();
-        slot.image = [fallback.naturalWidth || 1, fallback.naturalHeight || 1];
-        slot.aspect = slot.image[0] / slot.image[1];
-        slot.loaded = true;
-        dirty = true;
-        start();
+        // Never overwrite an already playing video texture with the static thumbnail
+        if (!slot.videoReady) {
+          texture.image = fallback;
+          texture.update();
+          slot.image = [fallback.naturalWidth || 9, fallback.naturalHeight || 16];
+          slot.aspect = slot.image[0] / Math.max(slot.image[1], 1);
+          slot.loaded = true;
+          dirty = true;
+          start();
+        }
       };
       fallback.onerror = () => {
+        console.error('[FlexCarousel] Thumbnail 404 or CORS blocked:', item.src);
         slot.failed = true;
         dirty = true;
         start();
@@ -643,7 +650,7 @@ export function initFlexCarousel(container, options = {}) {
     };
 
     if (isVideo) {
-      // Load thumbnail immediately so the card is never grey while the video buffers
+      // Load thumbnail immediately so the card shows an image while video buffers
       loadFallbackImage();
 
       media = document.createElement('video');
@@ -664,20 +671,22 @@ export function initFlexCarousel(container, options = {}) {
       media.src = item.video;
 
       media.addEventListener('loadeddata', () => {
+        slot.videoReady = true;
         updateTexture();
         media.play().catch((error) => {
-          console.warn('Video autoplay blocked:', error);
+          console.warn('[FlexCarousel] Video autoplay blocked:', item.video, error);
         });
       }, { once: true });
 
       media.addEventListener('error', () => {
-        console.warn('Video failed to load, keeping thumbnail:', item.video);
+        console.error('[FlexCarousel] Video failed to load (keeping thumbnail):', item.video, media.error);
       }, { once: true });
 
       const updateVideoFrame = () => {
         if (disposed || !alive) return;
 
         if (media.readyState >= 2 && !media.paused) {
+          slot.videoReady = true;
           texture.image = media;
           texture.update();
           dirty = true;
